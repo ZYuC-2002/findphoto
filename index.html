@@ -89,13 +89,27 @@
     }
 
     @media (max-width: 820px) {
+      body {
+        padding: 1.75rem 1.1rem 3rem;
+      }
+
+      header {
+        margin-bottom: 2rem;
+        padding: 1.25rem 0;
+      }
+
       .exhibition-grid {
         grid-template-columns: 1fr;
         gap: 2.25rem;
       }
-      /* 手機版讓畫框在上方，更有解鎖期待感 */
+
+      /* 手機版取消黏著固定，自然排在題目下方 */
       .artwork-section {
-        order: -1;
+        position: static;
+      }
+
+      .frame-wrapper {
+        padding: 0.9rem;
       }
     }
 
