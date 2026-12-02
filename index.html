@@ -87,7 +87,7 @@
       gap: 2.5rem;
     }
 
-    /* 上方：美術館畫框區（自然流排，不黏著固定） */
+    /* 上方：美術館畫框區 */
     .artwork-section {
       width: 100%;
     }
@@ -184,7 +184,7 @@
     }
 
     .unlock-footer.visible {
-      max-height: 220px;
+      max-height: 280px;
       opacity: 1;
       margin-top: 1.15rem;
     }
@@ -208,7 +208,7 @@
       color: var(--ink);
     }
 
-    .easter-egg {
+    .easter-egg-box {
       margin-top: 1rem;
       padding-top: 0.85rem;
       border-top: 1px dashed var(--line);
@@ -216,10 +216,11 @@
       color: var(--muted);
       text-align: center;
       letter-spacing: 0.03em;
+      line-height: 1.8;
     }
 
-    .easter-egg a {
-      color: inherit;
+    .easter-egg-box a {
+      color: var(--ink);
       text-decoration: underline;
     }
 
@@ -387,8 +388,30 @@
       <div class="progress-indicator" id="progressText">UNLOCKED 0 / 3</div>
     </header>
 
-    <main class="exhibition-grid">
-      <!-- 左側：題目區 -->
+    <main class="exhibition-flow">
+      <!-- 1. 上方：畫框區 -->
+      <section class="artwork-section" id="artworkSection">
+        <div class="frame-wrapper">
+          <div class="photo-stage" id="photoStage">
+            <img src="photo.png" alt="甜玉米典藏照片" />
+            <div class="lock-overlay">
+              <div class="lock-badge" id="lockBadge">ARCHIVED IMAGE</div>
+              <div class="lock-sub" id="lockSub">完成下方 3 道記憶驗證以解除遮罩</div>
+            </div>
+          </div>
+
+          <div class="unlock-footer" id="unlockFooter">
+            <a href="photo.png" download="hello.png" class="download-btn">下載原圖 DOWNLOAD</a>
+            <div class="easter-egg-box">
+              <p>其實你去GitHub不需要答題就可以找到照片了 嘻嘻 :D</p>
+              <p>好吧算了告訴你在哪裡好了 你可以去偷程式碼(反正也是AI寫給我的)</p>
+              <p><a href="https://github.com/ZYuC-2002/findphoto/" target="_blank" rel="noopener noreferrer">在新分頁開啟 GitHub</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 下方：題目區 -->
       <section class="quiz-section" id="quizContainer">
         <!-- Q1 -->
         <article class="question-card" id="card-0">
@@ -432,26 +455,6 @@
           <p class="hint-text" id="hint-2">提示：狗不算。</p>
         </article>
       </section>
-
-      <!-- 右側：畫框區 -->
-      <aside class="artwork-section">
-        <div class="frame-wrapper">
-          <div class="photo-stage" id="photoStage">
-            <img src="photo.png" alt="甜玉米典藏照片" />
-            <div class="lock-overlay">
-              <div class="lock-badge" id="lockBadge">ARCHIVED IMAGE</div>
-              <div class="lock-sub" id="lockSub">完成左側 3 道記憶驗證以解除遮罩</div>
-            </div>
-          </div>
-
-          <div class="unlock-footer" id="unlockFooter">
-            <a href="photo.png" download="hello.png" class="download-btn">下載原圖 DOWNLOAD</a>
-            <p class="easter-egg">其實你去GitHub不需要答題就可以找到照片了 嘻嘻 :D</p>
-            <p class="easter-egg">好吧算了告訴你在哪裡好了 你可以去偷程式碼(反正也是AI寫給我的)</p>
-            <a href="https://github.com/ZYuC-2002/findphoto/" target="_blank" rel="noopener noreferrer" class="easter-egg">在新分頁開啟</a>
-          </div>
-        </div>
-      </aside>
     </main>
   </div>
 
@@ -507,7 +510,7 @@
       } else {
         hintEl.classList.add("visible");
         cardEl.classList.remove("shake");
-        void cardEl.offsetWidth; // 觸發重繪以重新播放動畫
+        void cardEl.offsetWidth;
         cardEl.classList.add("shake");
         inputEl.focus();
       }
@@ -534,6 +537,11 @@
       } else if (solvedCount === total) {
         stageEl.classList.add("unlocked");
         unlockFooterEl.classList.add("visible");
+
+        // 全對後自動平滑往上捲動到照片框
+        setTimeout(() => {
+          document.getElementById("artworkSection").scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 300);
       }
     }
   </script>
